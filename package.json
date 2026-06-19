@@ -1,0 +1,10 @@
+{
+  "name": "clgportal-root",
+  "version": "1.0.0",
+  "description": "Root redirector for Render deployment",
+  "main": "backend/server.js",
+  "scripts": {
+    "install": "cd backend && npm install",
+    "start": "node backend/server.js"
+  }
+}
