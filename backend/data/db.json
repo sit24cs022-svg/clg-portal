@@ -1,0 +1,119 @@
+{
+  "events": [
+    {
+      "id": "ev-2",
+      "title": "RoboQuest: Obstacle Run",
+      "description": "Design, build, and program autonomous or manual robots to navigate a challenging obstacle course in the shortest possible time. Fast-paced and electrifying!",
+      "date": "2026-07-12",
+      "time": "11:00 AM",
+      "venue": "Indoor Sports Arena",
+      "category": "Technical",
+      "capacity": 30,
+      "registeredCount": 2,
+      "bannerColor": "linear-gradient(135deg, #00f5d4, #00bbf9)"
+    },
+    {
+      "id": "ev-3",
+      "title": "Zenith Cultural Dance & Music",
+      "description": "Showcase your artistic talent in classical, semi-classical, or Western dance and music. A night of vibrant rhythms and outstanding cultural performances.",
+      "date": "2026-07-15",
+      "time": "05:00 PM",
+      "venue": "Open Air Theater",
+      "category": "Cultural",
+      "capacity": 100,
+      "registeredCount": 1,
+      "bannerColor": "linear-gradient(135deg, #ffb703, #fb8500)"
+    },
+    {
+      "id": "ev-4",
+      "title": "PixelPerfect UI/UX Design Challenge",
+      "description": "A 3-hour design challenge for creators to solve visual and experience problems. Submit your Figma links and present to design experts.",
+      "date": "2026-07-18",
+      "time": "02:00 PM",
+      "venue": "IT Center - Lab C",
+      "category": "Technical",
+      "capacity": 40,
+      "registeredCount": 0,
+      "bannerColor": "linear-gradient(135deg, #3a0ca3, #4361ee)"
+    },
+    {
+      "id": "ev-w2l2wukgp",
+      "title": "web devv",
+      "description": "create a website for given idea",
+      "date": "2026-07-04",
+      "time": "10:30 AM",
+      "venue": "Sri sairam college",
+      "category": "Technical",
+      "capacity": 50,
+      "registeredCount": 1,
+      "bannerColor": "linear-gradient(135deg, #00f5d4, #00bbf9)"
+    },
+    {
+      "id": "ev-ylu58xajz",
+      "title": "sympo",
+      "description": "fdgdfgdfhgj",
+      "date": "0226-07-07",
+      "time": "1100",
+      "venue": "sairam",
+      "category": "Technical",
+      "capacity": 20,
+      "registeredCount": 0,
+      "bannerColor": "linear-gradient(135deg, #f72585, #7209b7)"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "CLG-EV-C55E2",
+      "eventId": "ev-2",
+      "eventTitle": "RoboQuest: Obstacle Run",
+      "teamName": "GearGrinders",
+      "leadEmail": "grind@robots.com",
+      "members": [
+        "Emily",
+        "Sam",
+        "Chris",
+        "Pat"
+      ],
+      "registeredAt": "2026-06-17T19:45:00.000Z"
+    },
+    {
+      "id": "CLG-EV-B99C4",
+      "eventId": "ev-3",
+      "eventTitle": "Zenith Cultural Dance & Music",
+      "teamName": "BeatBlasters",
+      "leadEmail": "rhythm@zenith.com",
+      "members": [
+        "Jessica",
+        "Sophia",
+        "Olivia",
+        "Mia",
+        "Ava"
+      ],
+      "registeredAt": "2026-06-17T20:05:00.000Z"
+    },
+    {
+      "id": "CLG-EV-FB5B3",
+      "eventId": "ev-w2l2wukgp",
+      "eventTitle": "web devv",
+      "teamName": "titans",
+      "leadName": "ash",
+      "leadEmail": "ash2@gmail.com",
+      "members": [
+        "naren"
+      ],
+      "registeredAt": "2026-06-17T15:54:34.881Z"
+    },
+    {
+      "id": "CLG-EV-IZLRL",
+      "eventId": "ev-2",
+      "eventTitle": "RoboQuest: Obstacle Run",
+      "teamName": "super kings",
+      "leadName": "suee",
+      "leadEmail": "sue@gmail.com",
+      "members": [
+        "sai"
+      ],
+      "registeredAt": "2026-06-19T03:54:23.423Z"
+    }
+  ]
+}

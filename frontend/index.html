@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Events Arena | clgportal</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  
+  <!-- Backdrop Glow Effects -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap logo-icon"></i>
+        <span>CLG<span class="logo-accent">Portal</span></span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-tab active" data-target="events-view">
+          <i class="fa-solid fa-calendar-days"></i> Events
+        </button>
+        <button class="nav-tab" data-target="ticket-view">
+          <i class="fa-solid fa-ticket"></i> Ticket Lookup
+        </button>
+        <button class="nav-tab" data-target="admin-view" id="admin-nav-btn">
+          <i class="fa-solid fa-user-shield"></i> Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-content">
+
+    <!-- VIEW 1: EVENTS CATALOGUE (Home / Landing) -->
+    <section id="events-view" class="view-section active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <h1 class="hero-title">Campus Events Arena</h1>
+        <p class="hero-subtitle">Discover premium workshops, hackathons, and cultural fests. Register your team and secure your spot today!</p>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="filter-toolbar glass-panel">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search events by title or venue...">
+        </div>
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="All">All Events</button>
+          <button class="filter-btn" data-category="Technical">Technical</button>
+          <button class="filter-btn" data-category="Cultural">Cultural</button>
+          <button class="filter-btn" data-category="Sports">Sports</button>
+        </div>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="events-grid" id="events-grid-container">
+        <!-- Event cards will be dynamically loaded here -->
+        <div class="loading-spinner">
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading upcoming events...
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TICKET VERIFICATION (Ticket Look-up) -->
+    <section id="ticket-view" class="view-section">
+      <div class="page-header">
+        <h2 class="section-title"><i class="fa-solid fa-ticket"></i> Ticket Verification Center</h2>
+        <p class="section-subtitle">Search using your unique registration code to retrieve your team roster and event pass.</p>
+      </div>
+
+      <div class="ticket-search-wrapper">
+        <div class="glass-panel search-card">
+          <h3>Verify Registration</h3>
+          <p class="input-description">Enter the 12-character unique ticket code sent to the team lead's email (e.g. <code>CLG-EV-XXXXX</code>).</p>
+          <div class="search-form-group">
+            <input type="text" id="ticket-search-input" placeholder="e.g. CLG-EV-A1B2C" autocomplete="off">
+            <button id="ticket-search-btn" class="btn btn-primary">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Ticket
+            </button>
+          </div>
+          <div id="ticket-search-error" class="search-error-msg hidden"></div>
+        </div>
+
+        <!-- Ticket Result Card -->
+        <div id="ticket-result-container" class="ticket-result-wrapper hidden">
+          <!-- Populated by App.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN DASHBOARD (Auth & CRUD) -->
+    <section id="admin-view" class="view-section">
+      
+      <!-- Admin Login View -->
+      <div id="admin-login-card" class="admin-login-wrapper">
+        <div class="glass-panel login-card">
+          <div class="login-header">
+            <i class="fa-solid fa-user-shield login-icon"></i>
+            <h2>Admin Sign In</h2>
+            <p>Access management controls for college events & registration lists.</p>
+          </div>
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label for="admin-username">Username</label>
+              <input type="text" id="admin-username" placeholder="Enter admin username" required>
+            </div>
+            <div class="form-group">
+              <label for="admin-password">Password</label>
+              <input type="password" id="admin-password" placeholder="Enter admin password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+          
+          <div class="login-hint">
+            <i class="fa-solid fa-lightbulb hint-icon"></i>
+            <div>
+              <strong>Quick Test Credentials</strong>
+              <p>Username: <code>admin</code> | Password: <code>password123</code></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Control Panel (Visible after auth) -->
+      <div id="admin-dashboard-panel" class="admin-dashboard-container hidden">
+        <div class="admin-header-row">
+          <div>
+            <h2 class="section-title">Admin Dashboard</h2>
+            <p class="section-subtitle">Manage campus events and review team registrations.</p>
+          </div>
+          <button id="admin-logout-btn" class="btn btn-danger">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card glass-panel">
+            <div class="metric-icon bg-cyan"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="metric-details">
+              <h3 id="metric-total-events">0</h3>
+              <p>Total Events</p>
+            </div>
+          </div>
+          <div class="metric-card glass-panel">
+            <div class="metric-icon bg-purple"><i class="fa-solid fa-people-group"></i></div>
+            <div class="metric-details">
+              <h3 id="metric-total-teams">0</h3>
+              <p>Registered Teams</p>
+            </div>
+          </div>
+          <div class="metric-card glass-panel">
+            <div class="metric-icon bg-orange"><i class="fa-solid fa-user-graduate"></i></div>
+            <div class="metric-details">
+              <h3 id="metric-total-participants">0</h3>
+              <p>Total Participants</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Layout Tabs -->
+        <div class="dashboard-tabs">
+          <button class="dash-tab active" data-dash="events-management">
+            <i class="fa-solid fa-list-check"></i> Event Management
+          </button>
+          <button class="dash-tab" data-dash="registrations-management">
+            <i class="fa-solid fa-users"></i> Participant Roster
+          </button>
+        </div>
+
+        <!-- Dash Tab 1: Event Management -->
+        <div id="events-management" class="dash-section active">
+          <div class="section-actions-row">
+            <h3>Registered Campus Events</h3>
+            <button id="create-event-btn" class="btn btn-success">
+              <i class="fa-solid fa-plus"></i> Create Event
+            </button>
+          </div>
+          <div class="table-container glass-panel">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event Details</th>
+                  <th>Category</th>
+                  <th>Date & Time</th>
+                  <th>Venue</th>
+                  <th>Capacity (Registered)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-events-table-body">
+                <!-- Events populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Dash Tab 2: Registrations Management -->
+        <div id="registrations-management" class="dash-section">
+          <div class="section-actions-row">
+            <h3>Participant Team Registrations</h3>
+            <div class="roster-search">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="roster-search-input" placeholder="Search by Ticket, Team, or Email...">
+            </div>
+          </div>
+          <div class="table-container glass-panel">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket Code</th>
+                  <th>Event</th>
+                  <th>Team Name</th>
+                  <th>Lead Email</th>
+                  <th>Team Members</th>
+                  <th>Registered At</th>
+                </tr>
+              </thead>
+              <tbody id="admin-registrations-table-body">
+                <!-- Registrations populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- --- SYSTEM MODALS --- -->
+
+  <!-- Modal 1: Event Details & Registration Trigger -->
+  <div id="event-details-modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <button class="modal-close-btn" id="close-details-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-banner" id="detail-modal-banner">
+        <span class="category-badge" id="detail-modal-category">Category</span>
+        <h2 id="detail-modal-title">Event Title</h2>
+      </div>
+      <div class="modal-body">
+        <p class="event-desc" id="detail-modal-description">Detailed description will sit here.</p>
+        
+        <div class="event-metadata-grid">
+          <div class="meta-item">
+            <i class="fa-solid fa-calendar"></i>
+            <div>
+              <strong>Date</strong>
+              <p id="detail-modal-date">July 10, 2026</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Time</strong>
+              <p id="detail-modal-time">09:00 AM</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Venue</strong>
+              <p id="detail-modal-venue">Seminar Hall</p>
+            </div>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-users"></i>
+            <div>
+              <strong>Capacity & Availability</strong>
+              <p id="detail-modal-spots">50 seats total</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-action-row">
+          <button id="register-trigger-btn" class="btn btn-primary btn-large">
+            <i class="fa-solid fa-pen-to-square"></i> Register Team
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Event Registration Form -->
+  <div id="registration-modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <button class="modal-close-btn" id="close-reg-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2>Event Registration</h2>
+        <p>Register your team for <strong id="reg-event-title" class="text-accent">Event Title</strong></p>
+      </div>
+      
+      <!-- Form Content -->
+      <form id="event-registration-form" class="modal-body">
+        <input type="hidden" id="reg-event-id">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-team-name">Team Name <span class="required">*</span></label>
+            <input type="text" id="reg-team-name" placeholder="e.g. CyberKnights" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-lead-name">Team Lead Name <span class="required">*</span></label>
+            <input type="text" id="reg-lead-name" placeholder="e.g. Alex Mercer" required>
+          </div>
+          <div class="form-group">
+            <label for="reg-lead-email">Team Lead Email <span class="required">*</span></label>
+            <input type="email" id="reg-lead-email" placeholder="e.g. lead@domain.com" required>
+          </div>
+        </div>
+
+        <!-- Dynamic Team Members Container -->
+        <div class="team-members-section">
+          <div class="members-header">
+            <h3>Additional Team Members</h3>
+            <button type="button" id="add-member-btn" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-plus"></i> Add Member
+            </button>
+          </div>
+          <div id="team-members-list" class="members-list">
+            <!-- Member inputs injected dynamically -->
+          </div>
+          <p class="input-description">Add full names of other participants in your team. Leave blank if registering as an individual.</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block btn-large">
+            Submit Registration
+          </button>
+        </div>
+      </form>
+
+      <!-- Success Screen -->
+      <div id="registration-success-screen" class="success-screen hidden">
+        <div class="success-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Registration Successful!</h2>
+        <p>Your team has been successfully registered. Save your unique ticket code below to check-in.</p>
+        
+        <!-- Ticket Display -->
+        <div class="ticket-badge-display">
+          <span class="ticket-label">UNIQUE TICKET CODE</span>
+          <div class="ticket-code-box">
+            <span id="success-ticket-code">CLG-EV-XXXXX</span>
+            <button id="copy-ticket-btn" class="btn-copy" title="Copy code"><i class="fa-solid fa-copy"></i></button>
+          </div>
+        </div>
+
+        <p class="success-footer-note">Use this ticket code under the <strong>Ticket Lookup</strong> tab anytime to retrieve your booking.</p>
+        <button id="close-success-btn" class="btn btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Create / Edit Event Form (Admin) -->
+  <div id="event-editor-modal" class="modal-overlay">
+    <div class="modal-card glass-panel">
+      <button class="modal-close-btn" id="close-editor-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2 id="editor-modal-title">Create New Event</h2>
+        <p>Fill out the fields to publish an event on the portal.</p>
+      </div>
+      <form id="event-editor-form" class="modal-body">
+        <input type="hidden" id="editor-event-id">
+        
+        <div class="form-group">
+          <label for="editor-title">Event Title <span class="required">*</span></label>
+          <input type="text" id="editor-title" placeholder="e.g. RoboWars Challenge" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editor-description">Description <span class="required">*</span></label>
+          <textarea id="editor-description" rows="3" placeholder="Provide a detailed event overview..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editor-date">Date <span class="required">*</span></label>
+            <input type="date" id="editor-date" required>
+          </div>
+          <div class="form-group">
+            <label for="editor-time">Time <span class="required">*</span></label>
+            <input type="text" id="editor-time" placeholder="e.g. 10:00 AM" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editor-venue">Venue <span class="required">*</span></label>
+            <input type="text" id="editor-venue" placeholder="e.g. Lab 4B or Seminar Hall" required>
+          </div>
+          <div class="form-group">
+            <label for="editor-category">Category <span class="required">*</span></label>
+            <select id="editor-category" required>
+              <option value="">Select Category</option>
+              <option value="Technical">Technical</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Sports">Sports</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editor-capacity">Total Capacity (Teams) <span class="required">*</span></label>
+            <input type="number" id="editor-capacity" min="1" placeholder="e.g. 50" required>
+          </div>
+          <div class="form-group">
+            <label for="editor-banner">Visual Theme / Gradient</label>
+            <select id="editor-banner">
+              <option value="linear-gradient(135deg, #f72585, #7209b7)">Pink & Purple Neon</option>
+              <option value="linear-gradient(135deg, #00f5d4, #00bbf9)">Cyan & Blue Glow</option>
+              <option value="linear-gradient(135deg, #ffb703, #fb8500)">Gold & Orange Ember</option>
+              <option value="linear-gradient(135deg, #3a0ca3, #4361ee)">Indigo & Azure Tech</option>
+              <option value="linear-gradient(135deg, #10b981, #059669)">Emerald Forest</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block btn-large" id="editor-submit-btn">
+            Save Event
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Notification Toast -->
+  <div id="toast-notification" class="toast hidden"></div>
+
+  <!-- Custom Javascript -->
+  <script src="js/app.js"></script>
+</body>
+</html>
